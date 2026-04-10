@@ -3,8 +3,8 @@
 Dep. Variable:                     rf   R-squared:                       0.971
 Model:                            OLS   Adj. R-squared:                  0.971
 Method:                 Least Squares   F-statistic:                     2072.
-Date:                Thu, 09 Apr 2026   Prob (F-statistic):          1.81e-278
-Time:                        15:32:08   Log-Likelihood:                 3351.6
+Date:                Fri, 10 Apr 2026   Prob (F-statistic):          1.81e-278
+Time:                        11:14:07   Log-Likelihood:                 3351.6
 No. Observations:                 372   AIC:                            -6689.
 Df Residuals:                     365   BIC:                            -6662.
 Df Model:                           6                                         
