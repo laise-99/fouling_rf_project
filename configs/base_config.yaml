@@ -1,0 +1,77 @@
+project:
+  name: fouling_rf_prediction
+  target: rf
+  time_column: datetime
+  period_column: periodo
+  exchanger_column: trocador
+predictors:
+- flow_1
+- flow_2
+- temp_1
+- temp_2
+- temp_3
+- temp_4
+split:
+  strategy: temporal
+  shuffle: false
+  train_size: 0.8
+  val_size: 0.15
+  test_size: 0.05
+outlier:
+  enabled: true
+  method: iqr
+  target_column: rf
+  multiplier: 1.5
+  iterative: true
+  stop_when_no_outliers: true
+  min_remaining_fraction: 0.5
+  save_log: true
+models:
+  run_ols: true
+  run_symbolic_regression: true
+  ols:
+    fit_intercept: true
+    include_quadratic_terms: false
+    include_interaction_terms: false
+  symbolic_regression:
+    enabled: true
+    random_state: 42
+evaluation:
+  metrics:
+  - mae
+  - rmse
+  - r2
+  residual_analysis:
+    qq_plot: true
+    residuals_over_time: true
+    acf_plot: true
+    histogram: true
+    export_residuals_csv: true
+  timeseries_plot:
+    enabled: true
+    plot_full_series: true
+    plot_test_only: true
+    highlight_splits: true
+  statistical_comparison:
+    enabled: true
+    compare_on: absolute_error
+    normality_test_first: true
+    parametric_test: paired_t_test
+    nonparametric_test: wilcoxon
+save_outputs:
+  save_predictions: true
+  save_residuals: true
+  save_metrics: true
+  save_models: true
+  save_plots: true
+  save_reports: true
+paths:
+  raw_data_dir: data/raw
+  interim_data_dir: data/interim
+  processed_data_dir: data/processed
+  models_dir: outputs/models
+  predictions_dir: outputs/predictions
+  residuals_dir: outputs/residuals
+  metrics_dir: outputs/metrics
+  plots_dir: outputs/plots
+  reports_dir: outputs/reports

@@ -1,0 +1,5 @@
+exchanger_id,file_name,file_path,separator,datetime_col,period_col,exchanger_col,target_col,flow_1_col,flow_2_col,temp_1_col,temp_2_col,temp_3_col,temp_4_col,active
+P-51AB,P-51AB_completo.csv,data/raw/P-51AB_completo.csv,;,Descricao,periodo,trocador,Rf 51AB,Corrente CS1A: vaz vol,Corrente DP: vaz vol,Corrente CS2A: temperatura,Corrente CS3A: temperatura,Corrente DP1: temperatura,Corrente DP2: temperatura,1
+P-51CD,P-51CD_completo.csv,data/raw/P-51CD_completo.csv,;,Descricao,periodo,trocador,Rf 51CD,Corrente CS1B: vaz vol,Corrente DL: vaz vol,Corrente CS2B: temperatura,Corrente CS3B: temperatura,Corrente DL1: temperatura,Corrente DL2: temperatura,1
+P-53AB,P-53AB_completo.csv,data/raw/P-53AB_completo.csv,;,Descricao,periodo,trocador,Rf 53AB,Corrente CS1A: vaz vol,Corrente P15: vaz vol,Corrente CS3A: temperatura,Corrente CS4A: temperatura,Corrente GOP + RGOP Ramal A: temperatura,Corrente P17: temperatura,1
+P-54AB,P-54AB_completo.csv,data/raw/P-54AB_completo.csv,;,Descricao,periodo,trocador,Rf 54AB,Corrente CS1C: vaz vol,Corrente RI9: vaz vol,Corrente CS3C: temperatura,Corrente CS4C: temperatura,Corrente RI9: temperatura,Corrente RCIF: temperatura,1

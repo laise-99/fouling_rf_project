@@ -1,0 +1,85 @@
+catalog_validation:
+  required_fields:
+  - exchanger_id
+  - file_name
+  - file_path
+  - separator
+  - datetime_col
+  - target_col
+  - flow_1_col
+  - flow_2_col
+  - temp_1_col
+  - temp_2_col
+  - temp_3_col
+  - temp_4_col
+  optional_fields:
+  - period_col
+  - exchanger_col
+  - active
+  rules:
+    exchanger_id: deve ser único e não nulo
+    file_path: deve apontar para um arquivo existente ou esperado dentro de data/raw
+    separator: não pode ser nulo
+dataset_validation:
+  required_internal_columns:
+  - datetime
+  - flow_1
+  - flow_2
+  - temp_1
+  - temp_2
+  - temp_3
+  - temp_4
+  - rf
+  optional_internal_columns:
+  - periodo
+  - trocador
+  type_checks:
+    datetime: converter com pandas.to_datetime(errors='coerce')
+    numeric_columns:
+    - flow_1
+    - flow_2
+    - temp_1
+    - temp_2
+    - temp_3
+    - temp_4
+    - rf
+  rules:
+    datetime_not_all_null: true
+    sort_by_datetime: true
+    drop_duplicate_rows: true
+    report_missing_values: true
+    numeric_coercion_required: true
+    remove_rows_with_null_in_required_columns: true
+outlier_filtering:
+  method: iqr
+  target_column: rf
+  multiplier: 1.5
+  iterative: true
+  stop_conditions:
+    no_outliers_remaining: true
+    min_remaining_fraction: 0.5
+  log_each_iteration: true
+split_validation:
+  strategy: temporal
+  train_size: 0.8
+  val_size: 0.15
+  test_size: 0.05
+  rules:
+    sum_must_equal_1: true
+    shuffle: false
+    minimum_rows_after_split:
+      train: 1
+      val: 1
+      test: 1
+output_validation:
+  required_exports:
+  - predictions.csv
+  - residuals.csv
+  - metrics_summary.csv
+  - iqr_filter_log.csv
+  optional_exports:
+  - statistical_comparison.csv
+  - ols_model.pkl
+  - symbolic_model.pkl
+  - symbolic_equation.txt
+  - ols_summary.txt

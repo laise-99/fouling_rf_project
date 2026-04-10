@@ -1,0 +1,11 @@
+internal_name,description,data_type,required,source_in_catalog,validation_rule,used_in_pipeline
+datetime,"Timestamp da observação, usado para ordenação temporal e split cronológico.",datetime,sim,datetime_col,"deve existir, ser convertível para datetime e não ficar totalmente nulo após parsing","carregamento, ordenação temporal, split, plots"
+flow_1,Primeira variável de vazão usada como preditor.,float,sim,flow_1_col,deve existir e ser convertível para numérico,modelagem OLS e regressão simbólica
+flow_2,Segunda variável de vazão usada como preditor.,float,sim,flow_2_col,deve existir e ser convertível para numérico,modelagem OLS e regressão simbólica
+temp_1,Primeira variável de temperatura usada como preditor.,float,sim,temp_1_col,deve existir e ser convertível para numérico,modelagem OLS e regressão simbólica
+temp_2,Segunda variável de temperatura usada como preditor.,float,sim,temp_2_col,deve existir e ser convertível para numérico,modelagem OLS e regressão simbólica
+temp_3,Terceira variável de temperatura usada como preditor.,float,sim,temp_3_col,deve existir e ser convertível para numérico,modelagem OLS e regressão simbólica
+temp_4,Quarta variável de temperatura usada como preditor.,float,sim,temp_4_col,deve existir e ser convertível para numérico,modelagem OLS e regressão simbólica
+rf,Variável alvo: resistência térmica devido ao fouling.,float,sim,target_col,deve existir e ser convertível para numérico,"remoção iterativa de outliers, treino, avaliação"
+periodo,Identificação de campanha ou período operacional.,string,preferencial,period_col,"se existir, manter como string/categoria","agrupamentos, relatórios, exportações"
+trocador,Identificação do trocador presente na base.,string,preferencial,exchanger_col,"se existir, manter como string","rastreabilidade, exportações"

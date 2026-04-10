@@ -1,0 +1,11 @@
+Best symbolic expression (sympy):
+-1*0.0048407223 + temp_4*5.2061052e-5*temp_4/temp_2
+
+Best equation object:
+complexity                                                       9
+loss                                                           0.0
+equation         (((temp_4 * 5.2061052e-5) * temp_4) / temp_2) ...
+score                                                     0.627106
+sympy_format     -1*0.0048407223 + temp_4*5.2061052e-5*temp_4/t...
+lambda_format    PySRFunction(X=>-1*0.0048407223 + temp_4*5.206...
+Name: 4, dtype: object
